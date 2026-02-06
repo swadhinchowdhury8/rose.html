@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Rose Day 🌹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <meta name="description" content="Send a beautiful Rose Day greeting to someone special ❤️">
+  <meta name="keywords" content="Rose Day, Valentine, Greeting, Love">
+  <meta name="author" content="Your Name">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .container {
+      padding: 40px 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    h2 {
+      margin-top: 25px;
+      font-size: 1.5rem;
+      color: #fff5f5;
+    }
+
+    button {
+      margin-top: 30px;
+      background: white;
+      color: #ff4e50;
+      border: none;
+      padding: 15px 35px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffe3e3;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🌹 Happy Rose Day 🌹</h1>
+
+    <p class="message">
+      A rose for you, filled with love, care, and sweet feelings ❤️  
+      Someone special wants to make you smile today 😊
+    </p>
+
+    <h2 id="nameDisplay"></h2>
+
+    <button onclick="shareWhatsApp()">💌 Share on WhatsApp</button>
+  </div>
+
+  <footer>
+    Made with ❤️ for someone special
+  </footer>
+
+  <script>
+    // Get name from URL
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name") || "Your Loved One";
+
+    document.getElementById("nameDisplay").innerText =
+      `🌹 From ${name}`;
+
+    // WhatsApp Share
+    function shareWhatsApp() {
+      const text = `🌹 Happy Rose Day 🌹
+A special rose for you ❤️
+
+From: ${name}
+👇 Click the link
+${window.location.href}`;
+
+      const url = "https://wa.me/?text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
